@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const experience = [
+  { role: "Senior Developer", company: "Tech Company", period: "2020-Present" },
+  { role: "Frontend Developer", company: "Design Studio", period: "2018-2020" },
+  { role: "Junior Developer", company: "Startup XYZ", period: "2016-2018" },
+];
+
+const skills = [
+  "JavaScript/TypeScript",
+  "React",
+  "Astro",
+  "Tailwind CSS",
+  "Node.js",
+  "Git",
+  "UI/UX Design",
+];
+---
+
+<Layout title="About">
+  <Header />
+  <main class="container mx-auto px-4 py-20 max-w-3xl">
+    <h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 mb-8">
+      About Me
+    </h1>
+
+    <div class="prose prose-slate dark:prose-invert max-w-none">
+      <p>
+        I'm a passionate web developer with a focus on creating performant, accessible, and beautiful digital experiences.
+        With over 8 years of experience building web applications, I enjoy turning complex problems into elegant solutions.
+      </p>
+
+      <h2>Experience</h2>
+      <ul class="space-y-4">
+        {experience.map((item) => (
+          <li class="border-l-4 border-primary pl-4">
+            <p class="font-semibold text-slate-900 dark:text-slate-100">{item.role} @ {item.company}</p>
+            <p class="text-slate-600 dark:text-slate-400">{item.period}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h2>Skills</h2>
+      <div class="flex flex-wrap gap-2">
+        {skills.map((skill) => (
+          <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm rounded-full">
+            {skill}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-700">
+      <p class="text-slate-600 dark:text-slate-400">
+        Let's create something amazing together. <a href="/contact" class="text-primary hover:underline">Get in touch</a>.
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,20 @@
+---
+const { title = "Portfolio" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-touch">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content="Personal portfolio showcasing projects and skills" />
+		<title>{title}</title>
+		<link rel="stylesheet" href="/global.css" />
+	</head>
+	<body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+		<slot />
+	</body>
+</html>
